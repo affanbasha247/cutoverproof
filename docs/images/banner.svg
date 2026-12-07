@@ -20,7 +20,7 @@
   <text x="88" y="288" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="#A8B6C8">A local-first workshop for verifying that AWS IAM</text>
   <text x="88" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="#A8B6C8">cutovers do not leave unauthorized paths behind.</text>
 
-  <text x="88" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#708096">Phase 1 · local simulation · no AWS calls</text>
+  <text x="88" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#708096">Phase 7 · local simulation · no AWS calls</text>
 
   <g>
     <rect x="940" y="88" width="572" height="344" rx="10" fill="#111C2E" stroke="#2A3A50"/>

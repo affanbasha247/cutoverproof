@@ -48,6 +48,6 @@
     </g>
   </g>
 
-  <text x="72" y="568" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#708096">Phase 1 · local simulation · no AWS calls</text>
+  <text x="72" y="568" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#708096">Phase 7 · local simulation · no AWS calls</text>
   <text x="1208" y="568" text-anchor="end" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4C8DFF">github.com/affanbasha247/cutoverproof</text>
 </svg>

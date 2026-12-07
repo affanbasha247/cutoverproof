@@ -15,3 +15,7 @@ def get_configs_dir() -> Path:
 
 def get_reports_dir() -> Path:
     return paths.REPORTS_DIR
+
+
+def get_scenarios_dir() -> Path:
+    return paths.SCENARIOS_DIR
