@@ -1,0 +1,328 @@
+{
+  "id": "safe-cutover",
+  "title": "Safe cutover with the role path removed",
+  "description": "Alice loses both the direct read policy and the permission to assume the DataReader role. The role remains available to the application, but the compromised principal has no path to the object.",
+  "compromised_principal": "arn:aws:iam::111122223333:user/alice",
+  "protected_resource": {
+    "name": "Q4 report",
+    "arn": "arn:aws:s3:::cutoverproof-sensitive/reports/q4.csv",
+    "required_actions": [
+      "s3:GetObject"
+    ],
+    "kms_key_arn": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2",
+    "required_kms_actions": [
+      "kms:Decrypt"
+    ]
+  },
+  "context": {
+    "aws:SecureTransport": "true"
+  },
+  "before": {
+    "schema_version": 1,
+    "account_id": "111122223333",
+    "users": [
+      {
+        "name": "alice",
+        "arn": "arn:aws:iam::111122223333:user/alice",
+        "attached_policies": [
+          "AliceDirectRead",
+          "AliceAssumeRole"
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "name": "DataReader",
+        "arn": "arn:aws:iam::111122223333:role/DataReader",
+        "trust_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAliceAssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:user/alice"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "attached_policies": [
+          "DataReadPolicy"
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "name": "AliceDirectRead",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DirectObjectRead",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::cutoverproof-sensitive/reports/q4.csv"
+            },
+            {
+              "Sid": "DirectDecrypt",
+              "Effect": "Allow",
+              "Action": "kms:Decrypt",
+              "Resource": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2"
+            }
+          ]
+        }
+      },
+      {
+        "name": "AliceAssumeRole",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AssumeDataReader",
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": "arn:aws:iam::111122223333:role/DataReader"
+            }
+          ]
+        }
+      },
+      {
+        "name": "DataReadPolicy",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ObjectRead",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::cutoverproof-sensitive/*"
+            },
+            {
+              "Sid": "KeyDecrypt",
+              "Effect": "Allow",
+              "Action": "kms:Decrypt",
+              "Resource": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2"
+            }
+          ]
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "name": "cutoverproof-sensitive",
+        "policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "RoleReadAccess",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/DataReader"
+              },
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::cutoverproof-sensitive/*"
+            }
+          ]
+        }
+      }
+    ],
+    "kms_keys": [
+      {
+        "arn": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2",
+        "key_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ModeledDecryptPrincipals",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": [
+                  "arn:aws:iam::111122223333:user/alice",
+                  "arn:aws:iam::111122223333:role/DataReader"
+                ]
+              },
+              "Action": "kms:Decrypt",
+              "Resource": "*"
+            }
+          ]
+        },
+        "grants": [
+          {
+            "grant_id": "grant-datareader-decrypt",
+            "grantee_principal": "arn:aws:iam::111122223333:role/DataReader",
+            "operations": [
+              "Decrypt"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "schema_version": 1,
+    "account_id": "111122223333",
+    "users": [
+      {
+        "name": "alice",
+        "arn": "arn:aws:iam::111122223333:user/alice",
+        "attached_policies": []
+      }
+    ],
+    "roles": [
+      {
+        "name": "DataReader",
+        "arn": "arn:aws:iam::111122223333:role/DataReader",
+        "trust_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowAliceAssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:user/alice"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "attached_policies": [
+          "DataReadPolicy"
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "name": "DataReadPolicy",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ObjectRead",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::cutoverproof-sensitive/*"
+            },
+            {
+              "Sid": "KeyDecrypt",
+              "Effect": "Allow",
+              "Action": "kms:Decrypt",
+              "Resource": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2"
+            }
+          ]
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "name": "cutoverproof-sensitive",
+        "policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "RoleReadAccess",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/DataReader"
+              },
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::cutoverproof-sensitive/*"
+            }
+          ]
+        }
+      }
+    ],
+    "kms_keys": [
+      {
+        "arn": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2",
+        "key_policy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ModeledDecryptPrincipals",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/DataReader"
+              },
+              "Action": "kms:Decrypt",
+              "Resource": "*"
+            }
+          ]
+        },
+        "grants": [
+          {
+            "grant_id": "grant-datareader-decrypt",
+            "grantee_principal": "arn:aws:iam::111122223333:role/DataReader",
+            "operations": [
+              "Decrypt"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "actions": [
+      {
+        "id": "quarantine-alice",
+        "kind": "replace_identity_policies",
+        "description": "Remove both direct read and AssumeRole permissions from Alice in one atomic policy-set change.",
+        "principal": "arn:aws:iam::111122223333:user/alice",
+        "policy_names": []
+      },
+      {
+        "id": "remove-alice-key-access",
+        "kind": "replace_key_policy",
+        "description": "Replace the KMS key policy with the proposed version that removes Alice.",
+        "key_arn": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2",
+        "document": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ModeledDecryptPrincipals",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/DataReader"
+              },
+              "Action": "kms:Decrypt",
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    ],
+    "propagation": {
+      "identity": 0,
+      "trust": 0,
+      "bucket": 1,
+      "kms_key": 1,
+      "kms_grant": 1
+    },
+    "sessions": [],
+    "legitimate_access": [
+      {
+        "name": "Application DataReader access",
+        "principal": "arn:aws:iam::111122223333:role/DataReader",
+        "protected_resource": {
+          "name": "Q4 report",
+          "arn": "arn:aws:s3:::cutoverproof-sensitive/reports/q4.csv",
+          "required_actions": [
+            "s3:GetObject"
+          ],
+          "kms_key_arn": "arn:aws:kms:us-east-1:111122223333:key/6f4e1d8a-1ee6-4e38-9d9b-4c0e6be0f7a2",
+          "required_kms_actions": [
+            "kms:Decrypt"
+          ]
+        }
+      }
+    ],
+    "failure_profiles": [
+      {
+        "id": "fail-after-quarantine",
+        "fail_at_step": 1,
+        "when": "after",
+        "rollback": true
+      }
+    ]
+  }
+}

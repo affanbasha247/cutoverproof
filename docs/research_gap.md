@@ -20,13 +20,28 @@ Hayha already analyzes intermediate infrastructure deployment states. **CutoverP
 
 A bounded temporal authorization verification and repair approach that combines:
 
-1. **Selected surviving capabilities** — identity policies, role trust, resource policies, KMS grants, and selected STS sessions, evaluated under explicit model assumptions.
-2. **Authorization propagation** — configurable delays and failure injection, with results reported as model behavior rather than AWS guarantees.
-3. **Failure and rollback behavior** — sequences are evaluated under injected deployment failures, not only successful completion.
-4. **Legitimate-workflow preservation** — safety cannot be achieved by breaking the application; required operations are constraints on the plan.
-5. **Repair** — candidate deployment orders are generated and re-verified, not merely rejected.
+1. **Selected surviving capabilities** — identity policies, role trust, resource policies, KMS grants, and selected STS sessions, evaluated under explicit model assumptions. (Phases 2 to 4 implement identity policies, trust, S3 policies, KMS key policies, grants, and selected sessions. Session policies remain future work.)
+2. **Authorization propagation** — configurable delays and failure injection, with results reported as model behavior rather than AWS guarantees. (Not yet implemented.)
+3. **Failure and rollback behavior** — sequences are evaluated under injected deployment failures, not only successful completion. (Not yet implemented.)
+4. **Legitimate-workflow preservation** — safety cannot be achieved by breaking the application; required operations are constraints on the plan. (Not yet implemented.)
+5. **Repair** — candidate deployment orders are generated and re-verified, not merely rejected. (Not yet implemented.)
 
 Formal verification is performed with Z3 over the concrete bounded model. No AI or machine-learning model substitutes for the solver.
+
+## Current implementation (Phases 2 to 7)
+
+The repository now implements the static foundation of the contribution:
+
+- canonical IAM loading with preserved source evidence;
+- deterministic effective-permission evaluation for the documented subset;
+- capability-level diffing;
+- a cycle-safe authorization graph with assume-role reachability;
+- Z3 reachability verification over the evaluator's concrete edge set;
+- machine-readable SAT, UNSAT, and UNKNOWN results with counterexample paths.
+
+The compromised-employee, safe-cutover, and session/grant-survivor scenarios are evaluated by real tests. No experimental results are claimed for temporal exposure, propagation, failure recovery, or planner performance; those require the Phase 7 evaluation harness.
+
+The current Z3 boundary is deliberate: policy matching happens in Python, while Z3 verifies reachability over the resulting graph. This makes the solver result traceable, but it is not a full SMT encoding of every IAM statement. The transition and planner layers reuse that same bounded model.
 
 ## Research questions
 

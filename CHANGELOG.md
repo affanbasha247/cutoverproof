@@ -4,14 +4,22 @@ All notable changes to CutoverProof are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Planned
+### Added
 
-- Phase 2: IAM JSON schema, configuration loader, permission diff, effective-permission evaluator, and the first attack scenario.
-- Phase 3: Z3 constraints, SAT/UNSAT/UNKNOWN results, and counterexample paths.
-- Phase 4: Intermediate deployment states, sessions, grants, propagation delays, and failure injection.
-- Phase 5: Safe deployment planning with legitimate-access preservation.
-- Phase 6: Attack-path visualization, report generation, and JSON export.
-- Phase 7: Baseline comparison and documented evaluation results.
+- Typed deployment actions, per-category propagation, active-session re-evaluation, deterministic failure profiles, and snapshot rollback.
+- Safe deployment planner with exhaustive small-order search, bounded beam fallback, authored/reverse/deny-first baselines, legitimate-access constraints, and failure-exposure reporting.
+- Canonical IAM policy and scenario models with preserved raw evidence.
+- Local policy loader with readable validation errors, ARN derivation, and unsupported-condition tracking.
+- Deterministic effective-permission evaluator for identity, trust, S3 bucket, KMS key, and KMS grant decisions.
+- Permission diff with added, removed, unchanged, modified, surviving, and dangerous change categories.
+- Cycle-safe authorization graph and attack-path simulation with edge-level evidence.
+- Z3 reachability verification with SAT, UNSAT, UNKNOWN, and traceable counterexamples.
+- Scenario fixtures for a surviving role path and a safe cutover.
+- Configuration, Simulation, Z3 Verification, and Planner screens now display real engine results.
+- Versioned, append-only JSON report generation with a dedicated report page, SVG authorization graph, path evidence, recommendations, assumptions, and JSON download.
+- Reproducible Phase 7 evaluation harness comparing authored, deny-first, and planned orders over a local synthetic suite, with JSON and Markdown output.
+- Planner-window scenario where the authored order is unsafe and a planned order is safe.
+- 76 backend tests covering the analysis, transition, planning, reporting, and evaluation pipeline.
 
 ## [0.1.0] - 2026-11-17
 
