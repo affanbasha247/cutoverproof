@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "planner_status": "SAFE",
+      "scenario_id": "safe-cutover",
+      "strategies": [
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "remove-alice-key-access"
+          ],
+          "metrics": {
+            "completion_steps": 3,
+            "exposure_ticks": 0,
+            "failure_exposure_ticks": 1,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 0,
+            "verification_ms": 3.165
+          },
+          "planner_status": "SAFE",
+          "safe": true,
+          "stages": 4,
+          "status": "SAFE",
+          "strategy": "authored"
+        },
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "remove-alice-key-access"
+          ],
+          "metrics": {
+            "completion_steps": 3,
+            "exposure_ticks": 0,
+            "failure_exposure_ticks": 1,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 0,
+            "verification_ms": 3.64
+          },
+          "planner_status": "SAFE",
+          "safe": true,
+          "stages": 4,
+          "status": "SAFE",
+          "strategy": "deny_first"
+        },
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "remove-alice-key-access"
+          ],
+          "metrics": {
+            "completion_steps": 3,
+            "exposure_ticks": 0,
+            "failure_exposure_ticks": 1,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 0,
+            "verification_ms": 2.994
+          },
+          "planner_status": "SAFE",
+          "safe": true,
+          "stages": 4,
+          "status": "SAFE",
+          "strategy": "planned"
+        }
+      ],
+      "title": "Safe cutover with the role path removed"
+    },
+    {
+      "planner_status": "SAFE",
+      "scenario_id": "planner-window",
+      "strategies": [
+        {
+          "action_ids": [
+            "remove-alice-trust",
+            "quarantine-alice",
+            "remove-alice-key-access"
+          ],
+          "metrics": {
+            "completion_steps": 4,
+            "exposure_ticks": 1,
+            "failure_exposure_ticks": 2,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 1,
+            "verification_ms": 3.849
+          },
+          "planner_status": "SAFE",
+          "safe": false,
+          "stages": 5,
+          "status": "UNSAFE",
+          "strategy": "authored"
+        },
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "remove-alice-trust",
+            "remove-alice-key-access"
+          ],
+          "metrics": {
+            "completion_steps": 4,
+            "exposure_ticks": 0,
+            "failure_exposure_ticks": 2,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 0,
+            "verification_ms": 4.234
+          },
+          "planner_status": "SAFE",
+          "safe": true,
+          "stages": 5,
+          "status": "SAFE",
+          "strategy": "deny_first"
+        },
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "remove-alice-key-access",
+            "remove-alice-trust"
+          ],
+          "metrics": {
+            "completion_steps": 3,
+            "exposure_ticks": 0,
+            "failure_exposure_ticks": 2,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 0,
+            "verification_ms": 4.44
+          },
+          "planner_status": "SAFE",
+          "safe": true,
+          "stages": 4,
+          "status": "SAFE",
+          "strategy": "planned"
+        }
+      ],
+      "title": "Planner window with an unsafe authored order"
+    },
+    {
+      "planner_status": "UNSAFE",
+      "scenario_id": "session-grant-survivor",
+      "strategies": [
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "delete-alice-grant",
+            "replace-key-policy"
+          ],
+          "metrics": {
+            "completion_steps": 4,
+            "exposure_ticks": 2,
+            "failure_exposure_ticks": 2,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 2,
+            "verification_ms": 7.064
+          },
+          "planner_status": "UNSAFE",
+          "safe": false,
+          "stages": 5,
+          "status": "UNSAFE",
+          "strategy": "authored"
+        },
+        {
+          "action_ids": [
+            "quarantine-alice",
+            "delete-alice-grant",
+            "replace-key-policy"
+          ],
+          "metrics": {
+            "completion_steps": 4,
+            "exposure_ticks": 2,
+            "failure_exposure_ticks": 2,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 2,
+            "verification_ms": 3.866
+          },
+          "planner_status": "UNSAFE",
+          "safe": false,
+          "stages": 5,
+          "status": "UNSAFE",
+          "strategy": "deny_first"
+        },
+        {
+          "action_ids": [
+            "delete-alice-grant",
+            "quarantine-alice",
+            "replace-key-policy"
+          ],
+          "metrics": {
+            "completion_steps": 4,
+            "exposure_ticks": 2,
+            "failure_exposure_ticks": 2,
+            "legitimate_failures": 0,
+            "rollback_legitimate_failures": 0,
+            "unauthorized_operations": 2,
+            "verification_ms": 5.199
+          },
+          "planner_status": "UNSAFE",
+          "safe": false,
+          "stages": 5,
+          "status": "UNSAFE",
+          "strategy": "planned"
+        }
+      ],
+      "title": "Session and KMS grant survivors during a cutover"
+    }
+  ],
+  "environment": {
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.9.6",
+    "z3": "4.13.4"
+  },
+  "generated_at": "2026-11-26T14:48:55.631921+00:00",
+  "metric_definitions": {
+    "completion_steps": "Post-baseline stages required to complete the sequence.",
+    "exposure_ticks": "Post-baseline stages with at least one allowed attack path.",
+    "failure_exposure_ticks": "Failure or rollback stages with at least one allowed attack path.",
+    "legitimate_failures": "Post-baseline stages where a required legitimate capability is not ALLOW.",
+    "unauthorized_operations": "Post-baseline stages with at least one allowed attack path; one protected-resource read is modeled per stage.",
+    "verification_ms": "Measured wall-clock verification time for the strategy; not used for ranking."
+  },
+  "schema_version": 1
+}

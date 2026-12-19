@@ -46,6 +46,7 @@ class ConfigListResponse(BaseModel):
 class ReportFileInfo(BaseModel):
     id: str
     filename: str
+    title: Optional[str] = None
     created_at: Optional[str] = None
     security_status: Optional[str] = None
 
@@ -124,3 +125,11 @@ class PlannerRequest(BaseModel):
 class ReportGenerateRequest(BaseModel):
     scenario_id: str
     include_planner: bool = True
+
+
+class ReportGenerateResponse(BaseModel):
+    id: str
+    filename: str
+    created_at: str
+    security_status: str
+    report: Dict[str, Any]

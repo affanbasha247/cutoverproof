@@ -20,6 +20,7 @@ def test_reports_endpoint_lists_and_returns_local_json(client, tmp_path):
         {
             "id": "demo-report",
             "filename": "demo-report.json",
+            "title": "Demo analysis",
             "created_at": "2026-11-17T12:00:00+00:00",
             "security_status": "safe",
         }

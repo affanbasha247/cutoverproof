@@ -89,9 +89,11 @@ def _metadata(path: Path, data: Optional[Dict[str, Any]]) -> ReportFileInfo:
     created_at = None
     if data is not None and isinstance(data.get("created_at"), str):
         created_at = data["created_at"]
+    title = data.get("title") if data is not None else None
     return ReportFileInfo(
         id=path.stem,
         filename=path.name,
+        title=title if isinstance(title, str) else None,
         created_at=created_at or _iso_mtime(path),
         security_status=status,
     )

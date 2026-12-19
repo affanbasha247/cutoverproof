@@ -15,9 +15,9 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="shell">
           <p>
-            CutoverProof Phase 4. All analysis is local and model-scoped. Safe means
-            no modeled attack path remains, not that the real AWS account is proven
-            secure.
+            CutoverProof Phase 7. All analysis is local and model-scoped. A safe
+            result means no supported attack path remains under the documented IAM
+            subset, not that a live AWS account is proven secure.
           </p>
         </div>
       </footer>
